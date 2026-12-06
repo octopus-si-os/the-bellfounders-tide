@@ -1,0 +1,29 @@
+{
+  "viewport": { "width": 1280, "height": 720 },
+  "shots": [
+    {
+      "name": "cover",
+      "file": "screenshots/1-cover.jpg",
+      "query": "?shot=cover",
+      "description": "The Lantern Quay hero scene with Maren Vale, Harbormaster Orin, 4 glowing usable hotspots, contextual cursor on Mooring Locker, Orin's dialogue line, and 3 illustrated inventory items."
+    },
+    {
+      "name": "foundry",
+      "file": "screenshots/2-foundry.jpg",
+      "query": "?shot=foundry",
+      "description": "The Bellfounder's Foundry with suspended bronze tidal bell, Master Bellfounder Tamsin speaking memory-reactive dialogue, contextual cursor on Acoustic Tuning Bench, and 4 illustrated inventory items."
+    },
+    {
+      "name": "belfry",
+      "file": "screenshots/3-belfry.jpg",
+      "query": "?shot=belfry",
+      "description": "The Sea-Glass Belfry overlooking moonlit Oakhaven Bay with Fresnel Lens Housing, active Salt-Glass Prism placement cursor, Maren's dialogue, compact Field Journal clue card, and illustrated inventory strip."
+    },
+    {
+      "name": "epilogue",
+      "file": "screenshots/4-epilogue.jpg",
+      "query": "?shot=epilogue",
+      "description": "Golden Dawn Epilogue at Oakhaven Quay with sunrise beam, returning schooner Kestrel, Orin and Tamsin's memory-grounded celebration dialogue, inventory strip, and Expedition Complete Play Again badge."
+    }
+  ]
+}

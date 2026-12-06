@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Bellfounder's Tide — A Coastal Point-and-Click Adventure</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="gameViewport" aria-label="The Bellfounder's Tide">
+    <div id="stageFrame" data-room="quay">
+      <canvas id="stageCanvas" width="1280" height="720" aria-label="Painted adventure scene"></canvas>
+
+      <header id="topRibbon">
+        <div class="room-plaque">
+          <span class="plaque-crest" aria-hidden="true"></span>
+          <div>
+            <div id="roomTitle" class="room-title">THE LANTERN QUAY</div>
+            <div id="roomSubtitle" class="room-subtitle">Oakhaven Point · Winter Spring-Tide</div>
+          </div>
+        </div>
+        <div class="hud-actions">
+          <button id="btnHotspots" class="brass-pill" type="button" title="Highlight usable hotspots (Tab)">
+            <span class="key-cap">TAB</span> Hotspots
+          </button>
+          <button id="btnJournal" class="brass-pill" type="button" title="Toggle Field Journal (J)">
+            <span class="key-cap">J</span> Journal <span id="clueCount" class="pill-badge">1</span>
+          </button>
+          <button id="btnMute" class="brass-pill" type="button" title="Toggle sound (M)">
+            <span class="key-cap">M</span> <span id="muteLabel">Sound On</span>
+          </button>
+        </div>
+      </header>
+
+      <aside id="journalDrawer" class="parchment-card hidden" aria-label="Archivist Field Journal">
+        <div class="card-header">
+          <span class="card-title">ARCHIVIST'S FIELD JOURNAL</span>
+          <button id="btnCloseJournal" class="icon-close" type="button" aria-label="Close Journal">&times;</button>
+        </div>
+        <div id="journalObjective" class="journal-objective"></div>
+        <ul id="journalClues" class="journal-clues"></ul>
+      </aside>
+
+      <section id="tuningOverlay" class="parchment-card hidden" aria-label="Acoustic Tuning Bench">
+        <div class="card-header">
+          <span class="card-title">ACOUSTIC TUNING BENCH · HARMONIC RATIO</span>
+          <button id="btnCloseTuning" class="icon-close" type="button" aria-label="Close Tuning Bench">&times;</button>
+        </div>
+        <p class="tuning-prompt">Select the harmonic chime inscribed on the Great Oakhaven Tide-Bell blueprint:</p>
+        <div class="tuning-chimes">
+          <button class="chime-btn" data-ratio="2:1" type="button">
+            <strong>Octave</strong><span>Ratio 2:1 · High Shrill</span>
+          </button>
+          <button class="chime-btn" data-ratio="3:2" type="button">
+            <strong>Perfect Fifth</strong><span>Ratio 3:2 · Tidal Ring</span>
+          </button>
+          <button class="chime-btn" data-ratio="4:3" type="button">
+            <strong>Fourth</strong><span>Ratio 4:3 · Low Drone</span>
+          </button>
+        </div>
+      </section>
+
+      <aside id="epilogueBanner" class="epilogue-banner hidden" aria-label="Expedition Complete">
+        <div class="epilogue-kicker">EXPEDITION COMPLETE</div>
+        <div class="epilogue-title">Oakhaven's Tide-Bell Rings Again</div>
+        <div id="epilogueStats" class="epilogue-stats"></div>
+        <button id="btnPlayAgain" class="play-again-btn" type="button">PLAY AGAIN</button>
+      </aside>
+
+      <section id="dialoguePanel" aria-live="polite">
+        <div class="portrait-frame">
+          <canvas id="portraitCanvas" width="76" height="76" aria-hidden="true"></canvas>
+        </div>
+        <div class="dialogue-body">
+          <div class="dialogue-meta">
+            <span id="speakerName" class="speaker-name">HARBORMASTER ORIN</span>
+            <span id="speakerRole" class="speaker-role">Quay Warden</span>
+            <span id="dialogueHint" class="dialogue-hint">Click or [Space]</span>
+          </div>
+          <p id="dialogueText" class="dialogue-text"></p>
+          <div id="dialogueChoices" class="dialogue-choices hidden"></div>
+        </div>
+      </section>
+
+      <footer id="inventoryStrip" aria-label="Inventory Strip">
+        <div class="inventory-title-block">
+          <span class="inv-heading">SATCHEL</span>
+          <span id="selectedItemBanner" class="inv-selected-label">Click item or 1-6</span>
+        </div>
+        <div id="inventorySlots" class="inventory-slots" role="list"></div>
+        <div class="controls-legend">
+          <span><strong>Click</strong> Walk / Use</span>
+          <span><strong>R-Click</strong> Look</span>
+          <span><strong>Dbl-Click</strong> Quick Step</span>
+        </div>
+      </footer>
+
+      <div id="customCursor" class="custom-cursor hidden" aria-hidden="true">
+        <span class="cursor-nib"></span>
+        <span id="cursorVerbPill" class="cursor-verb-pill"></span>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
